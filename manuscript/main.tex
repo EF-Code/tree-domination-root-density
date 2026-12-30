@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\title{On the Density of Domination Roots of Trees}
+\author{Emmanuel Francis\\\small\url{https://efcode.me}}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two families of finite trees whose domination roots are dense in the complex plane. In addition, their real domination roots approximate every negative real number. This answers a question of Beaton and Brown concerning the closure of real domination roots restricted to trees. We give an elementary real-variable proof and a separate complex-variable proof using the maximum modulus principle. The constructions yield approximating complex roots at distance $O(1/\log n)$ from any target outside a specified exceptional set, where $n$ is the number of vertices.
+\end{abstract}
+
+\section{Introduction}
+Let $G$ be a finite simple graph with vertex set $V(G)$. A set $S\subseteq V(G)$ is dominating if $N_G[v]\cap S\ne\varnothing$ for every $v\in V(G)$, where $N_G[v]$ is the closed neighbourhood of $v$. Its domination polynomial is
+\[
+D(G,x)=\sum_{S\text{ dominating}}x^{|S|}.
+\]
+Brown and Tufts \cite{BT} established density of complex domination roots for general graphs. Beaton and Brown \cite{BB} established the analogous real-root density result and asked in Section 3 whether it continues to hold when the graphs are restricted to trees. The graph products used in the general result need not preserve trees.
+
+\begin{theorem}\label{thm:main}
+For nonempty finite trees $T$,
+\[
+ \overline{\{x\in\R:D(T,x)=0\}}=(-\infty,0],
+ \qquad
+ \overline{\{x\in\C:D(T,x)=0\}}=\C,
+\]
+where in each set $T$ ranges over all such trees.
+\end{theorem}
+
+The two assertions are proved separately: complex density alone does not establish that real points are approximated by \emph{real} roots. Our construction uses trees of diameter at most six in the first family and at most eight in the second. In particular, the phenomenon does not require increasing diameter.
+
+\section{Two explicit tree families}
+It is convenient to count complements of dominating sets. A set $I\subseteq V(G)$ is an admissible omission set if it contains no closed neighbourhood. Define
+\[
+P_G(z)=\sum_{I\text{ admissible}} z^{|I|}=z^{|V(G)|}D(G,z^{-1})
+\]
+for $z\ne0$, with the polynomial interpretation at zero. Thus nonzero roots of the two polynomials correspond under inversion.
+
+Fix $m,\ell\ge1$ and $M\ge1$. Write $S_m(z)=(1+z)^m$. A branch of type $U$ consists of a vertex $u$, its child $w$, and $m$ leaves attached to $w$. A branch of type $X$ is obtained by adding a new parent $b$ above $u$. The root of either branch is joined to an external vertex. For a type $j\in\{U,X\}$ let $A_j$ and $B_j$ be the generating polynomials of omission sets within the branch, imposing every closed-neighbourhood constraint inside the branch, conditional on the external vertex being selected and omitted, respectively. The weight of the external vertex is not included.
+
+\begin{lemma}\label{lem:branch}
+The branch polynomials satisfy
+\begin{align*}
+ A_U&=(1+z)(S_m+z), & B_U&=A_U-z^2,\\
+ A_X&=(1+z)^2S_m+z(1+2z), & B_X&=A_X-z^2S_m.
+\end{align*}
+\end{lemma}
+\begin{proof}
+If $w$ is selected, every one of its leaves is optional, giving $S_m$. If $w$ is omitted, every leaf must be selected, giving $z$, and since $m\ge1$, the row at $w$ is satisfied. For type $U$, selecting $u$ gives $S_m+z$. Omitting $u$ when its external vertex is selected gives $z(S_m+z)$. If both $u$ and its external vertex are omitted, $w$ must be selected, giving $zS_m$ instead. This proves the first pair of identities.
+
+For type $X$, selecting $b$ gives $A_U$; omitting $b$ with its external vertex selected gives $zB_U$. If both $b$ and its external vertex are omitted, $u$ must be selected. The excluded configurations have $b,u$ omitted; since the external vertex of $u$ is now omitted, $w$ must be selected, and their total weight is $z^2S_m$. This proves the second pair.
+\end{proof}
+
+Let $T_j(m,\ell,M)$ consist of a central vertex $v$, $\ell$ private leaves of $v$, and $M$ disjoint branches of type $j$ joined at their roots to $v$. These are trees: each vertex other than $v$ has a unique parent and iteration of the parent map reaches $v$. Their orders are $1+\ell+M(m+2)$ for $U$ and $1+\ell+M(m+3)$ for $X$.
+
+\begin{lemma}\label{lem:tree}
+For either type, the omission polynomial is
+\[
+ P_{T_j(m,\ell,M)}(z)=(1+z)^\ell A_j(z)^M+z B_j(z)^M.
+\]
+\end{lemma}
+\begin{proof}
+When $v$ is selected, its private leaves can independently be selected or omitted and the branches contribute $A_j$ independently. When $v$ is omitted, its private leaves must all be selected, which also satisfies the neighbourhood constraint at $v$ because $\ell\ge1$. The branches contribute $B_j$ independently. The two cases are disjoint and exhaustive, giving the asserted identity.
+\end{proof}
+
+Off the zeros of $(1+z)A_j(z)$ define
+\[
+ a_{j,m}=1-\frac{B_j}{A_j},\qquad
+ \beta_\ell(z)=\frac{z}{(1+z)^\ell},\qquad
+ F_{j,m,\ell,M}(z)=1+\beta_\ell(z)(1-a_{j,m}(z))^M .
+\]
+By Lemma~\ref{lem:tree}, $P_T=(1+z)^\ell A_j^M F_{j,m,\ell,M}$. In particular the roots of $F$ in the domain of this factorization are roots of $P_T$.
+
+\begin{lemma}\label{lem:hazards}
+Uniformly on compact subsets of the indicated domains, as $m\to\infty$,
+\begin{align}
+ a_{U,m}(z)&=\frac{z^2}{1+z}(1+z)^{-m}(1+o(1)),\
+ a_{X,m}(z)&=\frac{z}{1+2z}(1+z)^m(1+o(1)).
+\end{align}
+The first line holds for $|1+z|>1$; the second for $0<|1+z|<1$ and $z\ne-1/2$. Moreover $A_j$ is nonzero on each such compact subset for all sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+For $U$, $a_{U,m}=z^2/((1+z)(S_m+z))$ and $|S_m|$ tends uniformly to infinity on the stated compacts. For $X$, $a_{X,m}=z^2S_m/((1+z)^2S_m+z(1+2z))$ and $S_m$ tends uniformly to zero; the limiting denominator is nonzero throughout the stated domain. Division gives the formulas and nonvanishing.
+\end{proof}
+
+\section{Real roots}
+\begin{proof}[Proof of the real assertion of Theorem~\ref{thm:main}]
+Choose $z_0<0$ outside the finite exceptional set
+\[
+ E=\{-2,-1,-1/2,(-3-\sqrt5)/2\}.
+\]
+For an arbitrary neighbourhood of $z_0$, take endpoints $z_-<z_0<z_+$ in that neighbourhood such that the closed interval $J=[z_-,z_+]$ lies in one component of $(-\infty,0)\setminus E$. Set $\ell=1$ if $z_0>-1$ and $\ell=2$ otherwise. Then $\beta_\ell<0$ on $J$ and
+\[
+ K(z)=-\beta_\ell(z)^{-1}=-\frac{(1+z)^\ell}{z}>0.
+\]
+By the choice of exceptional set, either $K<1$ everywhere on $J$ or $K>1$ everywhere on $J$.
+
+For $z_0<-2$ use type $U$; otherwise use type $X$. We require $a_{j,m}$ eventually positive at both endpoints when $K<1$, and negative when $K>1$. If $-1<z_0<0$, then $K=(1+z)/(-z)$ and the signs follow directly from $z/(1+2z)$ in Lemma~\ref{lem:hazards}: positive for $z<-1/2$ and negative for $z>-1/2$. If $z_0<-1$, then $1+z<0$ and we may choose the parity of $m$ to obtain either sign, because the asymptotic coefficient for the chosen type is nonzero and has constant sign on $J$.
+
+Put $r_0=|1+z_0|$. For type $U$ choose $M_m=\lfloor r_0^m\rfloor$; for type $X$ choose $M_m=\lfloor r_0^{-m}\rfloor$. Along the chosen parity, $M_m$ tends to infinity. At both endpoints $a_{j,m}\to0$. At one endpoint $M_m|a_{j,m}|\to0$, while at the other it tends to infinity. Indeed the governing geometric ratios are $(r_0/|1+z|)^m$ and $(|1+z|/r_0)^m$, respectively, and $|1+z|$ is strictly monotone on $J$.
+
+If $K<1$, write $a=a_{j,m}>0$ at the endpoints. Eventually $a<1$, and
+\[
+ 1-M_ma\le(1-a)^{M_m}\le (1+M_ma)^{-1}.
+\]
+Consequently the power tends to $1$ at the small-product endpoint and to $0$ at the large-product endpoint. If $K>1$, write $b=-a_{j,m}>0$. The inequalities
+\[
+ 1+M_mb\le(1+b)^{M_m}\le (1-M_mb)^{-1}\quad(M_mb<1)
+\]
+show convergence to $1$ at the small-product endpoint; the lower bound suffices for divergence at the large-product endpoint. The inequalities follow from Bernoulli's inequality and, for the last upper bound, the binomial expansion bounded by a geometric series.
+
+Thus $(1-a_{j,m})^{M_m}-K(z)$ has opposite signs at the two endpoints for all sufficiently large $m$ of the chosen parity. The same holds for $F_{j,m,\ell,M_m}$, since $\beta_\ell$ has constant negative sign. Lemma~\ref{lem:hazards} ensures the factorization is defined and continuous on $J$. The intermediate value theorem gives a real root of $P_T$ in $J$.
+
+Since $J$ can be arbitrarily small, the closure of real omission roots contains every $z_0<0$ outside $E$, hence every negative real number. Inversion is a homeomorphism of the negative real axis, so every strictly negative real number lies in the closure of real domination roots. Each nonempty tree has zero as a domination root, and its domination polynomial is strictly positive at every positive real number. This proves the first assertion.
+\end{proof}
+
+\section{Complex roots}
+\begin{proof}[Proof of the complex assertion of Theorem~\ref{thm:main}]
+Fix $z_0\in\C$ with $|1+z_0|\ne1$ and $z_0\notin\{0,-1,-1/2\}$. Use type $U$ when $|1+z_0|>1$ and type $X$ otherwise, with $\ell=1$. Let $\sigma=-1$ for $U$ and $\sigma=1$ for $X$. For bounded complex $w$, set $z=z_0+w/m$. By Lemma~\ref{lem:hazards} and the locally uniform exponential limit,
+\[
+ \frac{a_{j,m}(z_0+w/m)}{a_{j,m}(z_0)}
+ \longrightarrow \exp\!\left(\frac{\sigma w}{1+z_0}\right)
+\]
+uniformly on compact $w$-sets. The rational prefactors are analytic and nonzero near $z_0$ and their ratios tend to $1$. The power term uses $(1+w/[m(1+z_0)])^m\to\exp(w/(1+z_0))$.
+
+Choose $M_m=\lfloor|a_{j,m}(z_0)|^{-1}\rfloor$ for large $m$. Then $M_m\to\infty$ and $M_m|a_{j,m}(z_0)|\to1$. Along a subsequence the phases $a_{j,m}(z_0)/|a_{j,m}(z_0)|$ converge to $c$ with $|c|=1$. Uniformly on compact sets along this subsequence,
+\[
+ M_ma_{j,m}(z_0+w/m)\to c\exp\left(\frac{\sigma w}{1+z_0}\right),
+ \qquad M_m|a_{j,m}(z_0+w/m)|^2\to0.
+\]
+Use the analytic logarithm $\log(1-a)=-a+O(|a|^2)$ for $|a|<1/2$. It follows that
+\[
+ F_{j,m,1,M_m}(z_0+w/m)\to
+ G(w):=1+\beta_1(z_0)\exp\left(-c\exp\left(\frac{\sigma w}{1+z_0}\right)\right)
+\]
+locally uniformly. These functions are holomorphic on each fixed compact disk for all sufficiently large $m$, by the nonvanishing statement in Lemma~\ref{lem:hazards}.
+
+Since $\beta_1(z_0)\ne0$, choose $b\ne0$ with $\exp(-b)=-1/\beta_1(z_0)$; if one solution vanishes, a nonzero solution is obtained by adding an integer multiple of $2\pi i$. Choose $w_*$ with $c\exp(\sigma w_*/(1+z_0))=b$. Then
+\[
+ G(w_*)=0,\qquad G'(w_*)=\frac{\sigma b}{1+z_0}\ne0.
+\]
+Hence $G$ has an isolated simple zero at $w_*$. Choose a small closed disk $K$ of positive radius about $w_*$ on whose boundary $G$ does not vanish. The continuous function $|G|$ has a positive minimum $d$ there. For sufficiently large $m$ in the chosen subsequence, the normalized functions converge uniformly on $K$ and have modulus at least $d/2$ on its boundary, but have modulus less than $d/2$ at $w_*$. If one of these functions had no zero on $K$, its reciprocal would be holomorphic in the interior and continuous on $K$, contradicting the maximum modulus principle. Therefore each sufficiently late function has a zero $w_m$ in $K$. Consequently $z_0+w_m/m$ are omission roots converging to $z_0$, with error $O(1/m)$ since $K$ is bounded.
+
+The excluded circle and finite exceptional set have empty interior, so the admissible targets form a dense subset of $\C$. Therefore the closure of all tree omission roots is $\C$. Inversion transfers density to nonzero complex domination roots; zero is itself a root of every nonempty tree. This completes the proof.
+\end{proof}
+
+\begin{corollary}
+For any nonzero complex target $x_0$ such that $z_0=x_0^{-1}$ lies in the generic domain of the complex proof, there exist trees of order $n$ tending to infinity with domination roots at distance $O(1/\log n)$ from $x_0$.
+\end{corollary}
+\begin{proof}
+The asymptotics of Lemma~\ref{lem:hazards} yield $\log M_m=m|\log|1+z_0||+O(1)$. Thus $\log n=m|\log|1+z_0||+O(\log m)$, and inversion is locally Lipschitz near $z_0\ne0$.
+\end{proof}
+
+\section*{Verification and disclosure}
+The two density assertions of Theorem~\ref{thm:main} are fully formalized in Lean~4.37.0-rc1 with a pinned Mathlib revision. The terminal theorem \texttt{tree\_domination\_root\_density} states both exact closures for actual finite Mathlib simple graphs satisfying \texttt{IsTree}. It includes the finite tree construction, the domination-set enumeration and branch identities, the real and complex root-existence arguments, and inversion. The axiom audit reports only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; no unfinished proof is used. The quantitative rate corollary and diameter observation are analytic consequences, not separate claims of formal verification. Independent mathematical review remains pending.
+
+Reproduction sources and the formal proof are available at \url{https://github.com/EF-Code/tree-domination-root-density}. Exact enumeration, independent tree recurrences, and rational sign checks provide additional diagnostics; none is used instead of proof.
+
+Substantial AI assistance (ChatGPT) was used in the discovery, development, checking, formalization, and preparation of this work. The author is responsible for the mathematical claims and welcomes independent review. This result was obtained during work on the tree domination unimodality conjecture; density does not resolve that distinct conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{BB} I. Beaton and J. I. Brown, \emph{On the real roots of domination polynomials}, Contributions to Discrete Mathematics \textbf{16}(3) (2021), 175--182. \href{https://doi.org/10.55016/ojs/cdm.v16i3.72075}{doi:10.55016/ojs/cdm.v16i3.72075}.
+\bibitem{BT} J. I. Brown and J. Tufts, \emph{On the roots of domination polynomials}, Graphs and Combinatorics \textbf{30}(3) (2014), 527--547. \href{https://doi.org/10.1007/s00373-013-1306-z}{doi:10.1007/s00373-013-1306-z}.
+\end{thebibliography}
+\end{document}

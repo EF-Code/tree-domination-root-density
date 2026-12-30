@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+*.aux
+*.out
+*.log.tmp
+*.fmt
+pdftex.map

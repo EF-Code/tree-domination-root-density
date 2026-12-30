@@ -1,0 +1,4 @@
+'TreeRootDensityTheorem.complex_family_rootPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRootDensityTheorem.explicitRoot_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRootDensityTheorem.complex_tree_domination_roots_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRootDensityTheorem.tree_domination_root_density' depends on axioms: [propext, Classical.choice, Quot.sound]

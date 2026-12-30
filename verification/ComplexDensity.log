@@ -1,0 +1,89 @@
+TreeRootDensity/ComplexDensity.lean:44:45: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:44:49: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:44:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TreeRootDensity/ComplexDensity.lean:72:17: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:72:21: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:72:21: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TreeRootDensity/ComplexDensity.lean:97:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:97:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TreeRootDensity/ComplexDensity.lean:120:28: warning: This simp argument is unused:
+  pow_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [scale, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TreeRootDensity/ComplexDensity.lean:128:36: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:128:40: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:128:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TreeRootDensity/ComplexDensity.lean:138:15: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:138:19: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:141:36: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:141:40: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:144:41: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:144:45: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:138:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TreeRootDensity/ComplexDensity.lean:141:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TreeRootDensity/ComplexDensity.lean:144:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TreeRootDensity/ComplexDensity.lean:159:15: warning: This simp argument is unused:
+  ratioLimit
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [scale, ite_true, div_pow, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TreeRootDensity/ComplexDensity.lean:338:71: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:338:75: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TreeRootDensity/ComplexDensity.lean:338:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'TreeRootComplex.pow_exp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRootComplex.hazard_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRootComplex.factor_joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRootComplex.exists_zero_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRootComplex.complex_root_family_approx_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRootComplex.explicit_roots_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
